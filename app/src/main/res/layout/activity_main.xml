@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:orientation="vertical"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+
+    <!-- 上方内容区域 -->
+    <FrameLayout
+        android:id="@+id/fragment_container"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1">
+    </FrameLayout>
+
+    <!-- 底部导航栏 -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="40dp"
+        android:orientation="horizontal"
+        android:weightSum="5"
+        android:background="@color/black">
+
+        <Button
+            android:id="@+id/btn_home"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:text="首页"
+            android:textSize="16sp"
+            android:backgroundTint="@color/black"
+            android:textColor="@color/bottom_btn_clicked"/>
+
+        <Button
+            android:id="@+id/btn_friend"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:text="朋友"
+            android:textSize="16sp"
+            android:backgroundTint="@color/black"
+            android:textColor="@color/bottom_btn_clicked" />
+
+        <Button
+            android:id="@+id/btn_add"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:text="+"
+            android:textSize="16sp"
+            android:backgroundTint="#fafafa"
+            android:textColor="#0d1c1d"/>
+
+        <Button
+            android:id="@+id/btn_message"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:text="消息"
+            android:textSize="16sp"
+            android:backgroundTint="@color/black"
+            android:textColor="@color/bottom_btn_clicked" />
+
+        <Button
+            android:id="@+id/btn_me"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:text="我"
+            android:textSize="16sp"
+            android:backgroundTint="@color/black"
+            android:textColor="@color/bottom_btn_clicked" />
+    </LinearLayout>
+
+</LinearLayout>
