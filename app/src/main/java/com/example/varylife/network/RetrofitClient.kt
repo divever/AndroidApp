@@ -7,11 +7,11 @@ object RetrofitClient {
 
     private const val BASE_URL = "https://college-training-camp.bytedance.com/"
 
-    val apiService: ApiService by lazy {
+    val apiService: ApiService =
         Retrofit.Builder()
             .baseUrl(BASE_URL)
             .addConverterFactory(GsonConverterFactory.create())
             .build()
             .create(ApiService::class.java)
-    }
+
 }

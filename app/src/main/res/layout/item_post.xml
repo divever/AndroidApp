@@ -4,10 +4,12 @@
     xmlns:card_view="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
-    android:layout_margin="6dp"
+    android:layout_marginStart="4dp"
+    android:layout_marginEnd="10dp"
+    android:layout_marginTop="6dp"
+    android:layout_marginBottom="6dp"
     card_view:cardCornerRadius="10dp"
     card_view:cardElevation="3dp"
-    android:clickable="true"
     android:foreground="?attr/selectableItemBackground">
 
     <LinearLayout
@@ -15,13 +17,15 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content">
 
+        <!-- 封面图 -->
         <ImageView
             android:id="@+id/imgPost"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:adjustViewBounds="true"
-            android:scaleType="centerCrop"/>
+            android:scaleType="centerCrop" />
 
+        <!-- 标题（或正文），最多两行 -->
         <TextView
             android:id="@+id/txtTitle"
             android:layout_width="match_parent"
@@ -29,16 +33,61 @@
             android:padding="6dp"
             android:textSize="14sp"
             android:textColor="#000000"
-            android:maxLines="2"/>
+            android:maxLines="2"
+            android:ellipsize="end"/>
 
-        <TextView
-            android:id="@+id/txtAuthor"
+        <!-- 作者 + 点赞 行 -->
+        <LinearLayout
+            android:orientation="horizontal"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:padding="0dp"
-            android:textSize="12sp"
-            android:textColor="#666666"/>
+            android:gravity="center_vertical"
+            android:paddingStart="6dp"
+            android:paddingEnd="6dp"
+            android:paddingBottom="6dp">
+
+            <!-- 圆形头像 -->
+            <ImageView
+                android:id="@+id/imgAvatar"
+                android:layout_width="28dp"
+                android:layout_height="28dp"
+                android:scaleType="centerCrop"
+                android:src="@color/grey"
+                android:background="@drawable/circle_mask"
+                android:clipToOutline="true"/>
+
+            <!-- 作者昵称 -->
+            <TextView
+                android:id="@+id/txtAuthor"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:paddingStart="6dp"
+                android:textSize="12sp"
+                android:textColor="#666666" />
+
+            <!-- 点赞按钮 -->
+            <ImageView
+                android:id="@+id/imgLike"
+                android:layout_width="20dp"
+                android:layout_height="20dp"
+                android:padding="2dp"
+                android:src="@drawable/ic_like_off"
+                android:clickable="true"
+                android:focusable="true"
+                android:foreground="?attr/selectableItemBackground"/>
+
+            <!-- 点赞数字 -->
+            <TextView
+                android:id="@+id/txtLikeCount"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:paddingStart="4dp"
+                android:textSize="12sp"
+                android:textColor="#666666"
+                android:text="10"/>
+        </LinearLayout>
+
     </LinearLayout>
 
 </androidx.cardview.widget.CardView>
-
